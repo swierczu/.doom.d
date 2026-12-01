@@ -18,7 +18,9 @@
           :g "s-0"   #'+workspace/switch-to-final
           :g "s-}"   #'+workspace/switch-right
           :g "s-{"   #'+workspace/switch-left)
-        :g "C-c s" #'window-toggle-side-windows))
+        :g "C-c s" #'window-toggle-side-windows
+        :g "M-j" #'scroll-other-window
+        :g "M-k" #'scroll-other-window-down))
 
 (use-package! evil-owl
   :after evil
