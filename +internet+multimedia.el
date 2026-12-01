@@ -49,7 +49,18 @@
             (rename-buffer (concat "eww " title ) t)
           (rename-buffer "eww" t)))))
 
-  (add-hook 'eww-after-render-hook #'+other/eww-rename-buffer))
+  (add-hook 'eww-after-render-hook #'+other/eww-rename-buffer)
+  
+  (add-to-list 'display-buffer-alist
+               `("^\\*eww\\*"
+                 display-buffer-in-side-window
+                 (side . right)
+                 (window-width . 0.5)))
+  (add-to-list 'display-buffer-alist
+               `("^eww "
+                 display-buffer-in-side-window
+                 (side . right)
+                 (window-width . 0.5))))
 
 (use-package! shrface
   :hook
@@ -67,12 +78,10 @@
   (defun google-translate--search-tkk () "Search TKK." (list 430675 2721866130)))
 
 ;; (use-package! elfeed-org
-;;   :after elfeed
+;;   :defer t
 ;;   :config
 ;;   (setopt rmh-elfeed-org-files '("~/notes/org/elfeed.org"))
-;;   (setopt rmh-elfeed-org-auto-ignore-invalid-feeds t))
-
-;; (with-eval-after-load 'elfeed
+;;   (setopt rmh-elfeed-org-auto-ignore-invalid-feeds t)
 ;;   (elfeed-org))
 
 (use-package! elfeed
@@ -81,6 +90,7 @@
   (setopt rmh-elfeed-org-files '("~/notes/org/elfeed.org"))
   :config
   (setopt elfeed-search-filter "#50 +unread")
+
   (defun +my/elfeed-show-xwidget ()
     (interactive)
     (let ((link (elfeed-entry-link elfeed-show-entry)))

@@ -19,5 +19,6 @@
   :config
   (setq jinx-languages "pl en_US")
   (map! (:leader :desc "Spell checker" :n "t s" #'jinx-correct)
+        :mn "z =" #'jinx-correct
         :m "] s" #'jinx-next
         :m "[ s" #'jinx-previous))

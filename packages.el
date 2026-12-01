@@ -38,9 +38,13 @@
 (package! hurl-mode
   :recipe (:host github :repo "jaszhe/hurl-mode" :files ("*.el")))
 (package! rainbow-delimiters)
-(package! nov)
+(package! nov
+  :recipe (:host github :repo "emacsmirror/nov"))
 (package! shrface)
 (package! fish-mode)
+(package! jinx)
+
+;; For MacOS only:
 (when (string-equal system-type "darwin")
   (package! detached)
   (package! elfeed-tube-mpv)
