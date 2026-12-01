@@ -22,13 +22,16 @@
 (use-package! eww
   :defer t
   :config
-  (setq shr-color-visible-luminance-min 80
-        shr-color-visible-distance-min 5
-        shr-use-colors nil
-        shr-use-fonts nil)
+  (setopt shr-color-visible-luminance-min 80
+          shr-color-visible-distance-min 5
+          shr-use-colors nil
+          shr-use-fonts nil)
   (when (string-equal system-type "darwin")
-    (setq eww-retrieve-command
-          '("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" "--headless" "--dump-dom" "--disable-gpu" "--disable-dev-shm-usage" "--no-first-run" "--disable-extensions" "--disable-default-apps" "--virtual-time-budget=2000")))
+    (setopt eww-retrieve-command
+            '("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" "--headless" "--dump-dom" "--disable-gpu" "--disable-dev-shm-usage" "--no-first-run" "--disable-extensions" "--disable-default-apps" "--virtual-time-budget=2000"))
+    (setopt browse-url-browser-function 'eww-browse-url
+            browse-url-secondary-browser-function 'browse-url-firefox
+            browse-url-firefox-program "zen"))
 
   (defun +my/eww-new ()
     (interactive)

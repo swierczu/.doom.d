@@ -36,24 +36,18 @@
   (add-to-list 'vterm-tramp-shells '("ssh" "/bin/sh")))
 
 ;; Proced config
-;; source: https://laurencewarne.github.io/emacs/programming/2022/12/26/exploring-proced.html
-(use-package! proced
+;; source: https://www.rahuljuliato.com/posts/proced-macos
+(use-package proced
   :commands proced
+  :custom
+  (proced-enable-color-flag t)
+  (proced-tree-flag t)
+  (proced-auto-update-flag 'visible)
+  (proced-auto-update-interval 1)
+  (proced-descend t)
+  (proced-format 'medium)
+  (proced-filter 'user)
   :config
-  (add-to-list
-   'proced-format-alist
-   '(custom user pid tree pcpu pmem vsize rss start time state (args comm)))
-  (setq proced-auto-update-interval 1
-        proced-auto-update-flag 'visible
-        proced-show-remote-processes t
-        proced-descent t
-        proced-goal-attribute nil
-        proced-tree-flag t
-        proced-enable-color-flag t
-        proced-format 'medium
-        proced-filter 'user)
-
-  ;; source: https://rahuljuliato.com/posts/proced-macos
   (when (eq system-type 'darwin)
     (defvar emacs-solo--proced-ps-cache (make-hash-table))
     (defvar emacs-solo--proced-ps-timer nil)
@@ -98,9 +92,10 @@
 
     (add-hook 'proced-mode-hook
 	      (lambda ()
-		(setq emacs-solo--proced-ps-timer
-		      (run-with-timer 0 2
-				      #'emacs-solo--proced-ps-do-refresh))))
+		(unless (file-remote-p default-directory)
+		  (setq emacs-solo--proced-ps-timer
+			(run-with-timer 0 2
+					#'emacs-solo--proced-ps-do-refresh)))))
 
     (add-hook 'kill-buffer-hook
 	      (lambda ()
@@ -112,15 +107,17 @@
     (setq proced-custom-attributes
 	  (list
 	   (lambda (attrs)
-	     (when-let*
-		 ((pid (cdr (assq 'pid attrs)))
-		  (v (emacs-solo--proced-pcpu pid)))
-	       (cons 'pcpu v)))
+	     (unless (file-remote-p default-directory)
+	       (when-let*
+		   ((pid (cdr (assq 'pid attrs)))
+		    (v (emacs-solo--proced-pcpu pid)))
+		 (cons 'pcpu v))))
 	   (lambda (attrs)
-	     (when-let*
-		 ((pid (cdr (assq 'pid attrs)))
-		  (v (emacs-solo--proced-pmem pid)))
-	       (cons 'pmem v)))))))
+	     (unless (file-remote-p default-directory)
+	       (when-let*
+		   ((pid (cdr (assq 'pid attrs)))
+		    (v (emacs-solo--proced-pmem pid)))
+		 (cons 'pmem v))))))))
 
 (use-package! detached
   :if (string-equal system-type "darwin")
