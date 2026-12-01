@@ -61,24 +61,34 @@
     :recipe (:host github :repo "emarsden/pgmacs"))
   (package! tramp-rpc
     :recipe (:host github :repo "ArthurHeymans/emacs-tramp-rpc"))
+  (package! swagg
+    :recipe (:host github :repo "isamert/swagg.el"))
+  (package! go-fill-struct
+    :recipe (:host github :repo "s-kostyaev/go-fill-struct"))
+  (package! go-add-tags
+    :recipe (:host github :repo "emacsorphanage/go-add-tags"))
+  (package! go-prettify-mode
+    :recipe (:host codeberg :repo "snyssfx/go-prettify-mode.el"))
+  (package! go-tag)
+  (package! go-template-mode)
+  (package! emacs-imessage
+    :recipe (:host gitlab :repo "aimebertrand/emacs-imessage"))
+  (package! gpx)
+  (package! osm) ;; NOTE: conflict with global-visual-line-mode
+  (package! calibredb
+    :recipe (:host github :repo "chenyanming/calibredb.el"))
   (package! msgpack))
 
 ;; For testing and checking:
-(package! swagg
-  :recipe (:host github :repo "isamert/swagg.el"))
 (package! verb)
 (package! dslide)
-(package! go-fill-struct
-  :recipe (:host github :repo "s-kostyaev/go-fill-struct"))
-(package! go-add-tags
-  :recipe (:host github :repo "emacsorphanage/go-add-tags"))
-(package! go-prettify-mode
-  :recipe (:host codeberg :repo "snyssfx/go-prettify-mode.el"))
-(package! go-tag)
-(package! go-template-mode)
-(package! jinx)
-(package! emacs-imessage
-  :recipe (:host gitlab :repo "aimebertrand/emacs-imessage"))
+;; (package! ecss
+;;   :recipe (:host github :repo "emacs-taf/ecss"))
+;; (package! ebox
+;;   :recipe (:host github :repo "emacs-taf/ebox"))
+;; (package! etaf
+;;   :recipe (:host github :repo "emacs-taf/etaf"))
+
 ;; (package!
 ;;   :recipe (:host github :repo ""))
 

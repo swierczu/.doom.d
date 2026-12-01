@@ -1,8 +1,23 @@
 ;;; $DOOMDIR/config.el -*- lexical-binding: t; -*-
 
 ;; -------------------------------
+;; Packages repository
+;; -------------------------------
+;; (after! package
+;;   (add-to-list 'package-archives
+;;                '("etaf" . "https://etaf.top/packages/")))
+
+;; -------------------------------
 ;; Globals & defaults
 ;; -------------------------------
+
+(after! package
+;;(require 'package)
+(add-to-list 'package-archives '("etaf" . "https://etaf.top/packages/"))
+(package-initialize)
+(package-refresh-contents)
+(package-install 'etaf-install))
+
 (use-package! emacs
   :config
   ;;(setq shell-file-name (executable-find "bash"))
@@ -79,3 +94,8 @@
 ;; Calendar
 ;; -------------------------------
 (load! "+calendar.el")
+
+;; -------------------------------
+;; GPX, maps, GIS
+;; -------------------------------
+(load! "+geo.el")

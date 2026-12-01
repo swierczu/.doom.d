@@ -406,3 +406,12 @@ ${body}\n \
          :g "<left>" nil
          :g "<up>" nil
          :g "<down>" nil)))
+
+(use-package calibredb
+  :defer t
+  :config
+  (setq calibredb-root-dir "~/syncthing/calibre/")
+  ;; for folder driver metadata: it should be .metadata.calibre
+  (setq calibredb-db-dir (expand-file-name "metadata.db" calibredb-root-dir))
+  (setq calibredb-library-alist '(("~/syncthing/calibre/" (name . "Calibre"))))
+  (setq calibredb-format-nerd-icons t))
