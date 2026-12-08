@@ -109,6 +109,10 @@
   :recipe (:host github :repo "dakra/ghostel"
            :files ("lisp/*.el")))
 
+;; gptel
+(package! gptel-agent
+  :recipe (:host github :repo "karthink/gptel-agent"))
+
 ;; Unpined packages:
 (unpin! (:app rss))
 (unpin! ghostel)

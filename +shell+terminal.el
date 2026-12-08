@@ -171,6 +171,11 @@
     (when (file-exists-p file-path)
       (load file-path))))
 
+(use-package! gptel-agent
+  :after gptel
+  :config
+  (gptel-agent-update))
+
 (use-package! dwim-shell-command
   :config
   ;; from: https://taonaw.com/2026/06/03/correcting-photo-orientation-for-orgmode.html
