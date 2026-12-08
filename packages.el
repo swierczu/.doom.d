@@ -92,5 +92,23 @@
 ;; (package!
 ;;   :recipe (:host github :repo ""))
 
+;; ghostel
+(package! ghostel-eshell
+  :recipe (:host github :repo "dakra/ghostel"
+           :files ("lisp/*.el")))
+(package! ghostel-compile
+  :recipe (:host github :repo "dakra/ghostel"
+           :files ("lisp/*.el")))
+(package! ghostel-shell-command
+  :recipe (:host github :repo "dakra/ghostel"
+           :files ("lisp/*.el")))
+(package! ghostel-comint
+  :recipe (:host github :repo "dakra/ghostel"
+           :files ("lisp/*.el")))
+(package! ghostel-org
+  :recipe (:host github :repo "dakra/ghostel"
+           :files ("lisp/*.el")))
+
 ;; Unpined packages:
 (unpin! (:app rss))
+(unpin! ghostel)

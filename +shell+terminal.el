@@ -18,8 +18,31 @@
 
 (use-package ghostel
   :defer t
+  :hook
+  (after-init . ghostel-status-indicator-mode)
   :config
-  (setq ghostel-module-auto-install 'download))
+  (setq ghostel-module-auto-install 'download)
+  (map! :leader
+        :desc "Switch ghostel terminal" "b T" #'ghostel-list-buffers))
+
+(use-package ghostel-eshell
+  :hook
+  (eshell-load . ghostel-eshell-visual-command-mode))
+
+(use-package ghostel-compile
+  :hook
+  (after-init . ghostel-compile-global-mode))
+
+(use-package ghostel-shell-command
+  :hook
+  (after-init . ghostel-shell-command-global-mode))
+
+(use-package ghostel-comint
+  :hook
+  (after-init . ghostel-comint-global-mode))
+
+(use-package ghostel-org
+  :after org)
 
 (use-package! eat
   ;; Don't forget to run tic -x eat.ti (found on the source)
