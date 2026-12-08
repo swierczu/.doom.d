@@ -3,20 +3,20 @@
 ;; -------------------------------
 ;; Packages repository
 ;; -------------------------------
-;; (after! package
-;;   (add-to-list 'package-archives
-;;                '("etaf" . "https://etaf.top/packages/")))
+(after! package
+  (add-to-list 'package-archives '("etaf" . "https://etaf.top/packages/")))
+
+(require 'package)
+;; Read metadata of installed packages without activating all of them
+(package-initialize t)
+(dolist (pkg '(etaf-install etaf-md))
+  (unless (package-installed-p pkg)
+    (package-install pkg))
+  (package-activate pkg))
 
 ;; -------------------------------
 ;; Globals & defaults
 ;; -------------------------------
-
-(after! package
-;;(require 'package)
-(add-to-list 'package-archives '("etaf" . "https://etaf.top/packages/"))
-(package-initialize)
-(package-refresh-contents)
-(package-install 'etaf-install))
 
 (use-package! emacs
   :config
