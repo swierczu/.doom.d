@@ -206,3 +206,24 @@
    (lambda (key _value)
      (file-notify-rm-watch key))
    file-notify-descriptors))
+
+(use-package! agent-shell
+  :defer t
+  ;; :ensure-system-package
+  ;; ((claude . "brew install claude-code")
+  ;;  (claude-agent-acp . "npm install -g @agentclientprotocol/claude-agent-acp"))
+  :config
+  (setq agent-shell-anthropic-authentication
+        (agent-shell-anthropic-make-authentication :login t))
+  )
+
+(use-package! agent-shell-macext
+  :after agent-shell
+  :hook (agent-shell-mode . agent-shell-macext-setup)
+  :custom
+  (agent-shell-macext-file-copy-policy 'auto)    ; auto, always-copy, always-original
+  (agent-shell-macext-notifications t)           ; enable native notifications
+  (agent-shell-macext-notify-current-buffer nil)) ; nil = suppress when shell/viewport is current and Emacs is focused
+
+(use-package! agent-shell-org-transcript
+  :after agent-shell)

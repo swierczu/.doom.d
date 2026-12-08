@@ -109,6 +109,15 @@
   :recipe (:host github :repo "dakra/ghostel"
            :files ("lisp/*.el")))
 
+;; agent-shell
+(package! shell-maker)
+(package! acp)
+(package! agent-shell)
+(package! agent-shell-macext
+  :recipe (:host github :repo "cxa/agent-shell-macext"))
+(package! agent-shell-org-transcript
+  :recipe (:host github :repo "lllShamanlll/agent-shell-org-transcript"))
+
 ;; gptel
 (package! gptel-agent
   :recipe (:host github :repo "karthink/gptel-agent"))
