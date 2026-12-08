@@ -45,6 +45,7 @@
   :after org)
 
 (use-package! eat
+  ;; :disabled t
   ;; Don't forget to run tic -x eat.ti (found on the source)
   ;; or run https://elpa.nongnu.org/nongnu-devel/doc/eat.html#Not-Recognized
   :config
