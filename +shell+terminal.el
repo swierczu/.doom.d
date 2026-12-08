@@ -166,21 +166,7 @@
   :config
   (setq gptel-track-media 't)
   (setq gptel-default-mode 'org-mode)
-  (gptel-make-ollama "remote-ollama-qwen3-coder"
-    :host "localhost:11435"
-    :stream t
-    :models '(qwen3-coder:30b))
-  (gptel-make-ollama "ollama-phi4-mini"
-    :host "localhost:11434"
-    :stream t
-    :models '(phi4-mini:latest))
-  (gptel-make-ollama "ollama-qwen2.5-coder"
-    :host "localhost:11434"
-    :stream t
-    :models '(qwen2.5-coder:7b)))
-
-;; Load personal gptel configuration:
-(when (string-equal system-type "darwin")
+  ;; Load personal gptel configuration:
   (let ((file-path (expand-file-name "priv/gptel-key.el" doom-user-dir)))
     (when (file-exists-p file-path)
       (load file-path))))
