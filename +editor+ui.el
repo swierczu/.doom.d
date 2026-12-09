@@ -51,8 +51,7 @@
   :config
   (setq display-line-numbers-type nil))
 
-(use-package! undo-tree
-  :config
+(after! undo-tree
   (setq undo-limit        10000000)   ;; 1MB
   (setq undo-strong-limit 100000000)  ;; 100MB
   (setq undo-outer-limit  1000000000) ;; 1GB
@@ -60,8 +59,7 @@
   (setq undo-tree-visualizer-timestamps t)
   (setq undo-tree-auto-save-history t))
 
-(use-package! embark
-  :config
+(after! embark
   (map! :map embark-url-map
         :desc "Open with system browser" "D" #'browse-url-default-browser
         :desc "Open with xWidgets" "X" #'xwidget-webkit-browse-url))

@@ -3,7 +3,7 @@
 (use-package! evil
   :config
   (setq evil-want-fine-undo t)
-  (map! (:when IS-MAC
+  (map! (:when (featurep :system 'macos)
           :g "s-t"   #'+workspace/new
           :g "s-T"   #'+workspace/display
           :g "s-1"   #'+workspace/switch-to-0
@@ -18,6 +18,8 @@
           :g "s-0"   #'+workspace/switch-to-final
           :g "s-}"   #'+workspace/switch-right
           :g "s-{"   #'+workspace/switch-left)
+        :g "C-c C-d" #'dirvish
+        :g "C-c c" #'calendar
         :g "C-c s" #'window-toggle-side-windows
         :g "M-j" #'scroll-other-window
         :g "M-k" #'scroll-other-window-down))

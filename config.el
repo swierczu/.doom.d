@@ -6,13 +6,22 @@
 (after! package
   (add-to-list 'package-archives '("etaf" . "https://etaf.top/packages/")))
 
-(require 'package)
-;; Read metadata of installed packages without activating all of them
-(package-initialize t)
-(dolist (pkg '(etaf-install etaf-md))
-  (unless (package-installed-p pkg)
-    (package-install pkg))
-  (package-activate pkg))
+;; Once etaf is installed, add the installed directories to load-path directly:
+(let* ((elpa (file-name-concat doom-local-dir "elpa/"))
+       (dirs (and (file-directory-p elpa)
+                  (directory-files elpa t "\\`\\(etaf\\(-[a-z]+\\)?\\|ebox\\|ecss\\)-[0-9.]+\\'"))))
+  (if (seq-some (lambda (d) (string-match-p "/etaf-md-" d)) dirs)
+      (dolist (d dirs)                    ; fast path: no package.el
+        (add-to-list 'load-path d)
+        (dolist (al (directory-files d t "-autoloads\\.el\\'"))
+          (load al nil t)))
+    ;; Load package only if needed
+    (require 'package)
+    ;; Read metadata of installed packages without activating all of them
+    (package-initialize t)
+    (dolist (pkg '(etaf-install etaf-md))
+      (unless (package-installed-p pkg) (package-install pkg))
+      (package-activate pkg))))
 
 ;; -------------------------------
 ;; Globals & defaults

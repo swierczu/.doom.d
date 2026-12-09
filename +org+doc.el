@@ -115,10 +115,6 @@
 
 (use-package! pdf-tools
   :defer t
-  :magic
-  ("%PDF" . pdf-view-mode)
-  :init
-  (pdf-tools-install :no-query)
   :config
   (setq-default pdf-view-display-size 'fit-width)
   (setq pdf-annot-activate-created-annotations t)
@@ -390,8 +386,7 @@ ${body}\n \
         org-roam-ui-open-on-start t))
 
 (use-package! hurl-mode
-  :init
-  (add-to-list 'auto-mode-alist '("\\.hurl\\'" . hurl-mode)))
+  :mode "\\.hurl\\'")
 
 (use-package! dslide
   :defer t

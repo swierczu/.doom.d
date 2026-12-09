@@ -1,7 +1,6 @@
 ;;; +internet+multimedia.el -*- lexical-binding: t; -*-
 
-(use-package! browse-url
-  :config
+(after! browse-url
   (setq browse-url-handlers
         '(("^https?://instagram\\.com" . browse-url-default-browser)
           ("^https?://facebook\\.com" . browse-url-default-browser)

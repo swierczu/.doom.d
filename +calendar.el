@@ -1,6 +1,7 @@
 ;;; +calendar.el -*- lexical-binding: t; -*-
 
 (use-package! calendar
+  :defer t
   :config
   (setq calendar-week-start-day 1)
   ;; adding week number to calendar
@@ -13,6 +14,4 @@
                     (calendar-absolute-from-gregorian (list month day year)))))
           'font-lock-face 'font-lock-warning-face))
   (setq calendar-intermonth-header
-        (propertize "Wk" 'font-lock-face 'font-lock-keyword-face))
-
-  (map! :g "C-c c" #'calendar))
+        (propertize "Wk" 'font-lock-face 'font-lock-keyword-face)))

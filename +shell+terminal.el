@@ -1,9 +1,7 @@
 ;;; +shell+terminal.el -*- lexical-binding: t; -*-
 
-(use-package! shell
-  :config
-  (setq-default explicit-shell-file-name "/usr/local/bin/fish")
-  )
+(after! shell
+  (setq-default explicit-shell-file-name "/usr/local/bin/fish"))
 
 (use-package! eshell
   :defer t
@@ -17,10 +15,9 @@
           :i "M-RET" #'detached-eshell-send-input)))
 
 (use-package ghostel
-  :defer t
-  :hook
-  (after-init . ghostel-status-indicator-mode)
+  :defer 2
   :config
+  (ghostel-status-indicator-mode t)
   (setq ghostel-module-auto-install 'download)
   (map! :leader
         :desc "Switch ghostel terminal" "b T" #'ghostel-list-buffers))
@@ -30,26 +27,26 @@
   (eshell-load . ghostel-eshell-visual-command-mode))
 
 (use-package ghostel-compile
-  :hook
-  (after-init . ghostel-compile-global-mode))
+  :after compile
+  :config (ghostel-compile-global-mode))
 
 (use-package ghostel-shell-command
-  :hook
-  (after-init . ghostel-shell-command-global-mode))
+  :defer 2
+  :config (ghostel-shell-command-global-mode))
 
 (use-package ghostel-comint
-  :hook
-  (after-init . ghostel-comint-global-mode))
+  :after comint
+  :config (ghostel-comint-global-mode))
 
 (use-package ghostel-org
-  :after org)
+  :after (org ghostel))
 
 (use-package! eat
   ;; :disabled t
   ;; Don't forget to run tic -x eat.ti (found on the source)
   ;; or run https://elpa.nongnu.org/nongnu-devel/doc/eat.html#Not-Recognized
-  :config
-  (eat-eshell-mode t))
+  :defer t
+  :hook (eshell-load . eat-eshell-mode))
 
 (use-package! vterm
   :disabled t
@@ -162,6 +159,7 @@
   (set-popup-rule! "^\\*Detached" :size 0.3))
 
 (use-package! gptel
+  :defer t
   :if (string-equal system-type "darwin")
   :config
   (setq gptel-track-media 't)
@@ -177,6 +175,7 @@
   (gptel-agent-update))
 
 (use-package! dwim-shell-command
+  :defer 5
   :config
   ;; from: https://taonaw.com/2026/06/03/correcting-photo-orientation-for-orgmode.html
   (defun other/dwim-image-auto-orient ()

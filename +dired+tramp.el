@@ -36,8 +36,8 @@ Similar to `start-process-shell-command', but calls `start-file-process'."
   ;; source: https://github.com/emacs-lsp/lsp-mode/issues/2514#issuecomment-759452037
   (advice-add 'start-file-process-shell-command :around #'start-file-process-shell-command@around))
 
-(use-package! msgpack)
 (use-package! tramp-rpc
+  :after tramp
   :config
   (setq tramp-rpc-deploy-git-build-policy 'release))
 
@@ -73,12 +73,11 @@ Similar to `start-process-shell-command', but calls `start-file-process'."
      (t (error "logic error 09535" )))
     (dired-sort-other -arg )))
 
-(use-package! dirvish
-  :config
-  (setq dirvish-hide-details t)
-  (map! :g "C-c C-d" #'dirvish))
+(after! dirvish
+  (setq dirvish-hide-details t))
 
 (use-package! docker
+  :defer t
   :if (string-equal system-type "darwin")
   :config
   ;; workaround for https://github.com/Silex/docker.el/issues/186
