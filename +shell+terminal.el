@@ -225,4 +225,7 @@
   (agent-shell-macext-notify-current-buffer nil)) ; nil = suppress when shell/viewport is current and Emacs is focused
 
 (use-package! agent-shell-org-transcript
-  :after agent-shell)
+  :after agent-shell
+  :config
+  (setq agent-shell-org-transcript-directory
+        (concat org-roam-directory "/agents")))

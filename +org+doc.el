@@ -192,26 +192,26 @@
                  :unnarrowed t
                  :empty-lines 1)
                t)
-  ;; capture notes releated to rnd.guru
+  ;; capture notes releated to company
   (add-to-list 'org-roam-capture-templates
-               '("r" "🦙 rnd.guru")
+               '("a" "🦙 ACME (company)")
                t)
   (add-to-list 'org-roam-capture-templates
-               '("rn" "🗒 New note" entry "* %?"
+               '("an" "🗒 New note" entry "* %?"
                  :if-new
-                 (file+head "rnd.guru/%<%Y%m%d%H%M%S>-${slug}.org"
+                 (file+head "company/%<%Y%m%d%H%M%S>-${slug}.org"
                             "#+title: ${title}\n#+filetags: :rnd.guru:\n\n")
                  :unnarrowed t
                  :empty-lines 1)
                t)
   (add-to-list 'org-roam-capture-templates
-               '("rt" "🏷 New node/tag" plain "%?"
+               '("at" "🏷 New node/tag" plain "%?"
                  :if-new
-                 (file+head "rnd.guru/company_${slug}.org"
+                 (file+head "company/company_${slug}.org"
                             ":PROPERTIES:\n\
 :ROAM_ALIASES: ${title}\n\
 :END:\n\
-#+filetags: :rnd.guru:\n\
+#+filetags: :company:\n\
 #+title: ${title} Company\n")
                  :unnarrowed t
                  :empty-lines 1)
@@ -247,11 +247,11 @@
   (add-to-list 'org-roam-capture-templates
                '("cp" "🏷 New people/contact" entry "* Contact\n** Mail %?\n** Phone \n\n* Projects\n\n* Notes\n"
                  :if-new
-                 (file+head "people/contact_${slug}.org"
+                 (file+head "contacts/contact_${slug}.org"
                             ":PROPERTIES:\n\
 :ROAM_ALIASES: ${slug}\n\
 :END:\n\
-#+filetags: :people:\n\
+#+filetags: :contact:\n\
 #+title: ${title}\n")
                  :unnarrowed t
                  :empty-lines 1)
